@@ -120,6 +120,27 @@ export const crmService = {
   async deleteTask(id) {
     await api.delete(`/tasks/${id}/`)
   },
+
+  // Notes
+  async getNotes() {
+    const response = await api.get('/notes/')
+    return response.data
+  },
+  async getNote(id) {
+    const response = await api.get(`/notes/${id}/`)
+    return response.data
+  },
+  async createNote(data) {
+    const response = await api.post('/notes/', data)
+    return response.data
+  },
+  async updateNote(id, data) {
+    const response = await api.put(`/notes/${id}/`, data)
+    return response.data
+  },
+  async deleteNote(id) {
+    await api.delete(`/notes/${id}/`)
+  },
 }
 
 export default api

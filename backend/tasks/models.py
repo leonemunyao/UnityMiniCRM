@@ -12,11 +12,13 @@ class Company(models.Model):
     notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='companies')
+    created_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, related_name="companies"
+    )
 
     class Meta:
-        ordering = ['-created_at']
-        verbose_name_plural = 'Companies'
+        ordering = ["-created_at"]
+        verbose_name_plural = "Companies"
 
     def __str__(self):
         return self.name
@@ -28,14 +30,22 @@ class Contact(models.Model):
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=20, blank=True)
     position = models.CharField(max_length=100, blank=True)
-    company = models.ForeignKey(Company, on_delete=models.SET_NULL, null=True, blank=True, related_name='contacts')
-    notes = models.TextField(blank=True)
+    company = models.ForeignKey(
+        Company,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="contacts",
+    )
+    description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='contacts')
+    created_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, related_name="contacts"
+    )
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
@@ -47,28 +57,42 @@ class Contact(models.Model):
 
 class Deal(models.Model):
     STAGE_CHOICES = [
-        ('lead', 'Lead'),
-        ('qualified', 'Qualified'),
-        ('proposal', 'Proposal'),
-        ('negotiation', 'Negotiation'),
-        ('won', 'Won'),
-        ('lost', 'Lost'),
+        ("lead", "Lead"),
+        ("qualified", "Qualified"),
+        ("proposal", "Proposal"),
+        ("negotiation", "Negotiation"),
+        ("won", "Won"),
+        ("lost", "Lost"),
     ]
 
     title = models.CharField(max_length=200)
     amount = models.DecimalField(max_digits=12, decimal_places=2)
-    stage = models.CharField(max_length=20, choices=STAGE_CHOICES, default='lead')
-    probability = models.IntegerField(default=0, help_text='Win probability (0-100%)')
+    stage = models.CharField(
+        max_length=20, choices=STAGE_CHOICES, default="lead"
+    )
+    probability = models.IntegerField(
+        default=0, help_text="Win probability (0-100%)"
+    )
     expected_close_date = models.DateField(null=True, blank=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='deals')
-    contact = models.ForeignKey(Contact, on_delete=models.SET_NULL, null=True, blank=True, related_name='deals')
+    company = models.ForeignKey(
+        Company, on_delete=models.CASCADE, related_name="deals"
+    )
+    contact = models.ForeignKey(
+        Contact,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="deals",
+    )
     notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='deals')
+    created_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, related_name="deals"
+    )
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
 
     def __str__(self):
         return self.title
@@ -76,31 +100,71 @@ class Deal(models.Model):
 
 class Task(models.Model):
     STATUS_CHOICES = [
-        ('pending', 'Pending'),
-        ('in_progress', 'In Progress'),
-        ('completed', 'Completed'),
+        ("pending", "Pending"),
+        ("in_progress", "In Progress"),
+        ("completed", "Completed"),
     ]
 
     PRIORITY_CHOICES = [
-        ('low', 'Low'),
-        ('medium', 'Medium'),
-        ('high', 'High'),
+        ("low", "Low"),
+        ("medium", "Medium"),
+        ("high", "High"),
     ]
 
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
-    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default='medium')
+    status = models.CharField(
+        max_length=20, choices=STATUS_CHOICES, default="pending"
+    )
+    priority = models.CharField(
+        max_length=10, choices=PRIORITY_CHOICES, default="medium"
+    )
     due_date = models.DateTimeField(null=True, blank=True)
-    contact = models.ForeignKey(Contact, on_delete=models.CASCADE, null=True, blank=True, related_name='tasks')
-    deal = models.ForeignKey(Deal, on_delete=models.CASCADE, null=True, blank=True, related_name='tasks')
-    assigned_to = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_tasks')
+    contact = models.ForeignKey(
+        Contact,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="tasks",
+    )
+    deal = models.ForeignKey(
+        Deal,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="tasks",
+    )
+    assigned_to = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assigned_tasks",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='created_tasks')
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="created_tasks",
+    )
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
 
     def __str__(self):
         return self.title
+
+
+class Note(models.Model):
+    content = models.TextField()
+    contact = models.ForeignKey(
+        "Contact", on_delete=models.CASCADE, related_name="notes"
+    )
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Note for {self.contact} by {self.created_by}"

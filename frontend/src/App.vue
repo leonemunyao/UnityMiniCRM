@@ -60,6 +60,14 @@ const menuItems = [
     color: '#0288D1',
     gradient: 'linear-gradient(135deg, #039BE5 0%, #01579B 100%)'
   },
+  { 
+    title: 'Notes', 
+    icon: 'mdi-note-text', 
+    route: '/notes',
+    description: 'Contact interactions',
+    color: '#39CCCC',
+    gradient: 'linear-gradient(135deg, #39CCCC 0%, #2ECC71 100%)'
+  },
 ]
 
 const handleLogout = async () => {
